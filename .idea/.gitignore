@@ -1,0 +1,30 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+
+# Gradle
+.gradle/
+build/
+out/
+
+# IDEA / Eclipse / VS Code
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Logs, dumps
+*.log
+*.hprof
+*.bin
+*.lock
+
+# Local overrides
+local.properties
+

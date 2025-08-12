@@ -13,11 +13,6 @@ import java.util.function.Supplier;
 
 public final class Game {
     private final Random rng;
-
-    // ---------- FOR Test ----------
-    private static final boolean TEST_MODE = Boolean.getBoolean("ms.test");
-    // -------------------------------
-
     public Game(Random rng) {
         this.rng = rng;
     }
@@ -63,25 +58,11 @@ public final class Game {
         } while (askReplay(read));
     }
 
-//    private int askSize(Supplier<String> read) {
-//        return InputParser.promptInt(Messages.get("prompt.size"),2, 26, read);
-//    }
-//
-//    private int askMines(Supplier<String> read, int maxMines) {
-//        return InputParser.promptInt(Messages.get("prompt.mines",maxMines), 1, maxMines, read);
-//    }
-
     private int askSize(Supplier<String> read) {
-//        if (TEST_MODE) {
-//            return InputParser.promptIntTestSafe(Messages.get("prompt.size"), 2, 26, read, 3);
-//        }
         return InputParser.promptInt(Messages.get("prompt.size"), 2, 26, read);
     }
 
     private int askMines(Supplier<String> read, int maxMines) {
-//        if (TEST_MODE) {
-//            return InputParser.promptIntTestSafe(Messages.get("prompt.mines", maxMines), 1, maxMines, read, 3);
-//        }
         return InputParser.promptInt(Messages.get("prompt.mines", maxMines), 1, maxMines, read);
     }
 

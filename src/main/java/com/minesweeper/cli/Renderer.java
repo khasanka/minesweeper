@@ -30,6 +30,6 @@ public final class Renderer {
             }
             if (r < size - 1) rows.append("\n");
         }
-        return header.toString() + "\n" + rows.toString();
+        return header + "\n" + rows;
     }
 }

@@ -41,11 +41,17 @@ class BoardTest {
         Board board = Board.create(4, 2, rng);
         int rr=-1, cc=-1;
         outer:
-        for (int r=0; r<4; r++) for (int c=0; c<4; c++) {
-            Cell cell = board.cellAt(r,c);
-            if (!cell.isMine() && cell.getAdjacentMines()==0) { rr=r; cc=c; break outer; }
+        for (int r=0; r<4; r++) {
+            for (int c=0; c<4; c++) {
+                Cell cell = board.cellAt(r,c);
+                if (!cell.isMine() && cell.getAdjacentMines()==0) {
+                    rr=r;
+                    cc=c;
+                    break outer;
+                }
+            }
         }
-        assertTrue(rr>=0 && cc>=0, "Expected at least one zero cell");
+        assertTrue(rr>=0, "Expected at least one zero cell");
         RevealOutcome out = board.reveal(rr, cc);
         assertTrue(out.result()==RevealResult.CLEARED || out.result()==RevealResult.WON);
 
@@ -60,8 +66,14 @@ class BoardTest {
         Random rng = new Random(7);
         Board board = Board.create(3, 1, rng);
         int mr=-1, mc=-1;
-        outer: for (int r=0;r<3;r++) for (int c=0;c<3;c++) {
-            if (board.cellAt(r,c).isMine()) { mr=r; mc=c; break outer; }
+        outer: for (int r=0;r<3;r++) {
+            for (int c=0;c<3;c++) {
+                if (board.cellAt(r,c).isMine()) {
+                    mr=r;
+                    mc=c;
+                    break outer;
+                }
+            }
         }
         RevealOutcome outcome = board.reveal(mr, mc);
         assertEquals(RevealResult.HIT_MINE, outcome.result());
@@ -72,8 +84,14 @@ class BoardTest {
         Random rng = new Random(11);
         Board board = Board.create(3, 1, rng);
         int sr=-1, sc=-1;
-        outer: for (int r=0;r<3;r++) for (int c=0;c<3;c++) {
-            if (!board.cellAt(r,c).isMine()) { sr=r; sc=c; break outer; }
+        outer: for (int r=0;r<3;r++) {
+            for (int c=0;c<3;c++) {
+                if (!board.cellAt(r,c).isMine()) {
+                    sr=r;
+                    sc=c;
+                    break outer;
+                }
+            }
         }
         RevealOutcome first = board.reveal(sr, sc);
         RevealOutcome second = first.board().reveal(sr, sc);

@@ -27,7 +27,7 @@ public final class Board {
             }
         }
         Board b = new Board(size, empty, mines);
-        return b.placeMines(rng).computeAdjacents();
+        return b.placeMines(rng).computeAdjacent();
     }
 
     public int getSize() { return size; }
@@ -86,9 +86,7 @@ public final class Board {
     public List<List<Cell>> asMatrix() {
         List<List<Cell>> rows = new ArrayList<>();
         for (int r = 0; r < size; r++) {
-            List<Cell> row = new ArrayList<>();
-            for (int c = 0; c < size; c++) row.add(grid[r][c]);
-            rows.add(row);
+            rows.add(new ArrayList<>(Arrays.asList(grid[r])));
         }
         return rows;
     }
@@ -114,7 +112,7 @@ public final class Board {
         return new Board(size, newGrid, totalMines);
     }
 
-    private Board computeAdjacents() {
+    private Board computeAdjacent() {
         Cell[][] newGrid = deepCopy();
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
@@ -161,8 +159,8 @@ public final class Board {
 
     private Cell[][] deepCopy() {
         Cell[][] copy = new Cell[size][size];
-        for (int r = 0; r < size; r++) for (int c = 0; c < size; c++) {
-            copy[r][c] = grid[r][c];
+        for (int r = 0; r < size; r++) {
+            System.arraycopy(grid[r], 0, copy[r], 0, size);
         }
         return copy;
     }

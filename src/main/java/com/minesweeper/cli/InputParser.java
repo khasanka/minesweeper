@@ -35,31 +35,6 @@ public final class InputParser {
         }
     }
 
-    // ---------- ADD THIS OVERLOAD FOR TESTS ----------
-//    public static int promptIntTestSafe(String prompt, int min, int max, Supplier<String> read, int maxAttempts) {
-//        int attempts = 0;
-//        while (true) {
-//            System.out.println(prompt);
-//            String line = read.get();
-//            System.out.println("[TEST DEBUG] promptInt read='" + line + "'");
-//            if (line != null) {
-//                try {
-//                    int v = Integer.parseInt(line.trim());
-//                    if (v >= min && v <= max) return v;
-//                } catch (NumberFormatException ignored) {}
-//            }
-//            attempts++;
-//            if (attempts >= maxAttempts) {
-//                throw new IllegalStateException(
-//                        "promptInt exceeded maxAttempts=" + maxAttempts +
-//                                " (min=" + min + ", max=" + max + ", lastLine=" + line + ")"
-//                );
-//            }
-//            System.out.println(Messages.get("int.range", min, max));
-//        }
-//    }
-    // -----------------------------------------------
-
     public static Coord promptCoordinate(int size, Supplier<String> read) {
         while (true) {
             System.out.print(Messages.get("select.prompt") + "\n");

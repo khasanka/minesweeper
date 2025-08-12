@@ -19,12 +19,6 @@ public final class Cell {
         this.revealed = revealed;
     }
 
-    public int getRow() {
-        return row;
-    }
-    public int getCol() {
-        return col;
-    }
     public boolean isMine() {
         return mine;
     }
